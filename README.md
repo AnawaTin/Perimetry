@@ -1,11 +1,13 @@
-project purpose
+Project Purpose
+-------------------
 The app is a low-cost visual field test (perimetry) that runs on a standalone Meta Quest 3S. 
 It's meant for screening in remote communities where a clinical perimeter such as the Humphrey Field Analyzer isn't available.
 
 During a test, the patient looks at a central fixation target while small light spots (stimuli) flash at set positions in their peripheral vision. 
 The patient presses the controller trigger whenever they see one. Spots they miss show areas of reduced vision, which can indicate conditions like glaucoma.
 
-requirements 
+Requirements
+--------------
 	Unity 6
 	Android Build Support module
 	OpenXR with meta Quest features
@@ -13,22 +15,25 @@ requirements
 	usb type c that carries data
 
 current scene structure
+---------------------
 	main camera
 	-Stimulus rig
 		FixationTarget
 		Stimulus
------------------------------------------------------------------------------------
+
 The main camera is the patients eyes, with background set to black or gray
 -StimulusRig is a container that's a child of the camera. 
 -FixationTarget is the small dot straight ahead that the patient keeps looking at.
 Stimulus is the spot that the script moves, resizes, shows and hides.
--------------------------------------------------------------------------------------------------------
+
 Rendering settings:
 		Post-processing is off.
 		Materials are Unlit.
 		HDR is off.
-Scripts: 
-  PatternLibrary.cs
+		
+Scripts:
+----------
+    PatternLibrary.cs
   A static class that holds the test patterns. It isn't attached to any object; other scripts call it by name.
     -RowGrid(rowY, halfWidth, spacing, extras) is the general pattern builder. 
     Perimetry grids are rows of points symmetric above and below the horizontal, so a pattern is described by:
@@ -51,11 +56,14 @@ Scripts:
   -GetPoints(rightEye) returns the point list for the chosen source and eye.
 
 -----------------------------StimulusController.cs---------------------------------------------
+-----------------------------------------------------------------------------------------------
 
 Runs the stimulus presentation sequence. It's attached to StimulusRig, which is a child of the main camera. 
 Everything the script places is a child of the rig, so all positions are head-locked: they move with the head,
 and each stimulus lands at the same angle in the patient's vision regardless of head movement.
+
 -Settings
+-----------
     Fixation	            [Reference to the fixation target object]
     Stimulus	            [Reference to the stimulus object (a sphere, child of StimulusRig)]
     Pattern	              [The TestPattern asset to run]
@@ -91,7 +99,9 @@ and each stimulus lands at the same angle in the patient's vision regardless of 
                                                 hides it,
                                                 waits a random gap.
             6.Logs "Test sequence complete" at the end.
+
 Current Limitations
+--------------------
     Patient responses aren't recorded yet. The sequence runs the same whether or not the patient responds.
     Results aren't saved.
     Stimuli are shown to both eyes.
